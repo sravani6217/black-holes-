@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070d19">
+  <title>Black Hole Physics Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header>
+  <div class="eyebrow">NEXT GEN EXPO 2026 · COMPUTATIONAL ASTROPHYSICS</div>
+  <h1>BLACK HOLE PHYSICS LAB</h1>
+  <p>
+    Explore how black holes affect space, time, light, matter
+    and the laws of physics.
+  </p>
+
+  <div class="preset">
+    <button onclick="setMass(4.3,'Sagittarius A*')">Sagittarius A*</button>
+    <button onclick="setMass(6500,'M87*')">M87*</button>
+    <button onclick="setMass(100,'Custom black hole')">Custom</button>
+  </div>
+
+  <p id="presetText">Selected: Sagittarius A*</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>Welcome to the Black Hole Lab</h2>
+
+    <div class="simple">
+      <p>
+        What happens when gravity becomes so strong that even light
+        cannot escape? Explore five experiments to discover the
+        physics behind black holes.
+      </p>
+      <ol>
+        <li>Choose an experiment.</li>
+        <li>Move the sliders and change the values.</li>
+        <li>Watch the diagrams and calculations update.</li>
+        <li>Read the explanation to understand what is happening.</li>
+      </ol>
+      <p>You do not need advanced physics knowledge to begin.</p>
+    </div>
+
+    <div class="science">
+      <p>
+        This computational laboratory investigates the Schwarzschild
+        solution of Einstein's field equations and its consequences
+        for spacetime geometry, null geodesics, timelike geodesics
+        and black-hole thermodynamics.
+      </p>
+    </div>
+
+    <div class="modes">
+      <button id="exploreBtn" class="active"
+        onclick="setMode('explore')">Explore Mode</button>
+      <button id="scienceBtn"
+        onclick="setMode('science')">Science Mode</button>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="active" onclick="showTab('size',this)">
+      1. Black-hole size
+    </button>
+    <button onclick="showTab('space',this)">
+      2. Space and time
+    </button>
+    <button onclick="showTab('light',this)">
+      3. Bending light
+    </button>
+    <button onclick="showTab('orbit',this)">
+      4. Particle orbits
+    </button>
+    <button onclick="showTab('heat',this)">
+      5. Black-hole temperature
+    </button>
+  </nav>
+
+  <!-- EXPERIMENT 1 -->
+  <section class="panel active" id="size">
+    <div class="section-number">EXPERIMENT 01</div>
+    <h2>How big is a black hole?</h2>
+
+    <div class="simple">
+      <p>
+        A black hole has a boundary called the event horizon.
+        Once something crosses this boundary, it cannot escape
+        to the outside universe.
+      </p>
+    </div>
+
+    <div class="science">
+      <p>
+        The Schwarzschild solution provides the event-horizon
+        radius for an ideal, non-rotating, uncharged black hole.
+        This experiment also investigates gravitational redshift
+        and gravitational time dilation.
+      </p>
+    </div>
+
+    <div class="layout">
+      <div>
+        <canvas id="sizeCanvas" width="700" height="390"></canvas>
+        <p class="caption">
+          Schematic illustration of the event horizon and a light emitter.
+          Diagram is not to scale.
+        </p>
+      </div>
+
+      <div class="controls">
+        <label for="mass">Black-hole mass</label>
+        <output id="massLabel"></output>
+        <input id="mass" type="range"
+          min="1" max="10000" step="0.1" value="4.3">
+
+        <label for="emitter">Emitter distance from centre</label>
+        <output id="emitterLabel"></output>
+        <input id="emitter" type="range"
+          min="1.05" max="20" step="0.05" value="3">
+
+        <div class="result">
+          <div>Schwarzschild radius</div>
+          <strong id="radiusResult"></strong>
+
+          <div>Gravitational redshift</div>
+          <strong id="redshiftResult"></strong>
+
+          <div>Received frequency / emitted frequency</div>
+          <strong id="frequencyResult"></strong>
+
+          <div>Clock rate relative to distant clock</div>
+          <strong id="clockResult"></strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="explanation simple" id="sizeSimple"></div>
+
+    <div class="topic-details">
+      <h3>Understanding Schwarzschild geometry</h3>
+
+      <div class="simple">
+        <p>
+          The Schwarzschild radius is the radius of the event horizon
+          in the idealised Schwarzschild model. It is not the radius
+          of a solid surface.
+        </p>
+
+        <h3>What is gravitational redshift?</h3>
+        <p>
+          Light escaping from a strong gravitational field is received
+          at a lower frequency by a distant observer. Its wavelength
+          becomes longer. This effect is called gravitational redshift.
+        </p>
+
+        <h3>What is gravitational time dilation?</h3>
+        <p>
+          A clock held stationary close to a black hole runs more slowly
+          compared with a clock far away. The difference becomes
+          increasingly significant near the event horizon.
+        </p>
+      </div>
+
+      <div class="science">
+        <h3>Scientific explanation</h3>
+        <p>
+          The Schwarzschild solution is an exact solution of
+          Einstein's field equations for a spherically symmetric,
+          non-rotating, uncharged mass.
+        </p>
+
+        <div class="formula">rs = 2GM / c²</div>
+        <p>
+          G is the gravitational constant, M is the black-hole mass,
+          and c is the speed of light.
+        </p>
+
+        <h3>Gravitational redshift</h3>
+        <div class="formula">1 + z = 1 / √(1 - rs/r)</div>
+        <p>
+          Here r is the radial coordinate of a stationary emitter.
+          The equation gives the frequency shift between the emitter
+          and an observer far away.
+        </p>
+
+        <h3>Gravitational time dilation</h3>
+        <div class="formula">dτ/dt = √(1 - rs/r)</div>
+        <p>
+          dτ is the proper time interval for a stationary clock.
+          dt is the time interval measured by a distant
+          Schwarzschild observer.
+        </p>
+      </div>
+
+      <div class="why-project">
+        <strong>Why is this topic used in our project?</strong>
+        <p>
+          Sagittarius A* and M87* have very different masses.
+          Schwarzschild geometry gives us a common mathematical
+          baseline for comparing their event-horizon scales.
+          It provides the foundation for the other experiments
+          in this simulation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIMENT 2 -->
+  <section class="panel" id="space">
+    <div class="section-number">EXPERIMENT 02</div>
+    <h2>How does gravity change space and time?</h2>
+
+    <div class="simple">
+      <p>
+        Einstein's General Relativity describes gravity through
+        the geometry of spacetime. Mass and energy influence
+        the way space and time are measured.
+      </p>
+    </div>
+
+    <div class="science">
+      <p>
+        This experiment explores the Schwarzschild metric,
+        spatial curvature and alternative coordinate systems
+        used to describe black-hole spacetime.
+      </p>
+    </div>
+
+    <div class="layout">
+      <div>
+        <canvas id="spaceCanvas" width="700" height="390"></canvas>
+        <p class="caption">
+          Educational coordinate and geometry illustrations.
+        </p>
+      </div>
+
+      <div class="controls">
+        <label for="spaceMode">Choose a representation</label>
+        <select id="spaceMode">
+          <option value="embedding">Curved spatial slice</option>
+          <option value="schwarzschild">Schwarzschild coordinates</option>
+          <option value="ef">Eddington-Finkelstein</option>
+          <option value="kruskal">Kruskal-Szekeres diagram</option>
+        </select>
+
+        <label for="spaceRadius">Distance from black-hole centre</label>
+        <output id="spaceLabel"></output>
+        <input id="spaceRadius" type="range"
+          min="1.05" max="12" step="0.05" value="3">
+
+        <div class="result">
+          <div>Clock rate relative to far away</div>
+          <strong id="clockSpace"></strong>
+
+          <div>Radial metric factor</div>
+          <strong id="radialSpace"></strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="explanation simple" id="spaceSimple"></div>
+
+    <div class="topic-details">
+      <h3>Understanding General Relativity</h3>
+
+      <div class="simple">
+        <p>
+          Spacetime combines three dimensions of space with
+          one dimension of time. A black hole creates an extremely
+          strong gravitational environment in spacetime.
+        </p>
+
+        <h3>What is curved spacetime?</h3>
+        <p>
+          The geometry around a massive object is different from
+          flat spacetime. Freely moving objects and light follow
+          paths determined by this geometry.
+        </p>
+
+        <h3>What are the coordinate systems?</h3>
+        <ul>
+          <li>
+            <b>Schwarzschild coordinates:</b> Useful for describing
+            the exterior of an ideal non-rotating black hole.
+          </li>
+          <li>
+            <b>Eddington-Finkelstein coordinates:</b> Describe the
+            event horizon without the Schwarzschild coordinate
+            singularity.
+          </li>
+          <li>
+            <b>Kruskal-Szekeres coordinates:</b> Represent the
+            extended causal structure of an ideal Schwarzschild
+            black hole.
+          </li>
+        </ul>
+      </div>
+
+      <div class="science">
+        <h3>Einstein's field equations</h3>
+        <div class="formula">
+          Gμν + Λgμν = (8πG/c⁴)Tμν
+        </div>
+        <p>
+          These equations relate spacetime curvature to the
+          distribution of energy and momentum.
+        </p>
+
+        <h3>Schwarzschild line element</h3>
+        <div class="formula">
+          ds² = -(1 - rs/r)c²dt²
+          + (1 - rs/r)⁻¹dr² + r²dΩ²
+        </div>
+        <p>
+          This metric describes spacetime intervals around
+          an idealised Schwarzschild black hole.
+        </p>
+
+        <h3>Flamm's paraboloid</h3>
+        <p>
+          The curved-surface illustration represents an
+          equatorial spatial slice of Schwarzschild geometry
+          embedded in a higher-dimensional Euclidean space.
+          It is not the complete four-dimensional spacetime.
+        </p>
+      </div>
+
+      <div class="why-project">
+        <strong>Why is this topic used in our project?</strong>
+        <p>
+          General Relativity is the theoretical foundation of
+          black-hole physics. It explains event horizons,
+          gravitational time dilation and the curved paths
+          of light and matter. Without this framework, the
+          other experiments cannot be properly explained.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIMENT 3 -->
+  <section class="panel" id="light">
+    <div class="section-number">EXPERIMENT 03</div>
+    <h2>How does light bend around a black hole?</h2>
+
+    <div class="simple">
+      <p>
+        Light can change direction when it passes close to a
+        black hole. If it gets too close, it can be captured
+        and cannot escape.
+      </p>
+    </div>
+
+    <div class="science">
+      <p>
+        This experiment numerically integrates the null-geodesic
+        equation in Schwarzschild spacetime to investigate
+        photon trajectories.
+      </p>
+    </div>
+
+    <div class="layout">
+      <div>
+        <canvas id="lightCanvas" width="700" height="390"></canvas>
+        <p class="caption">
+          Numerically calculated light trajectory in a
+          Schwarzschild black-hole model.
+        </p>
+      </div>
+
+      <div class="controls">
+        <label for="impact">Impact parameter</label>
+        <output id="impactLabel"></output>
+        <input id="impact" type="range"
+          min="1.5" max="8" step="0.01" value="3">
+
+        <div class="result">
+          <div>Photon sphere radius</div>
+          <strong>1.5 rs</strong>
+
+          <div>Critical impact parameter</div>
+          <strong>2.598 rs</strong>
+
+          <div>Calculated light outcome</div>
+          <strong id="lightOutcome"></strong>
+
+          <div>Approximate deflection</div>
+          <strong id="deflection"></strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="explanation simple" id="lightSimple"></div>
+
+    <div class="topic-details">
+      <h3>Understanding gravitational lensing</h3>
+
+      <div class="simple">
+        <p>
+          Gravitational lensing occurs when gravity changes the
+          apparent path of light. A massive object can bend light
+          from a distant source and produce distorted or multiple
+          images.
+        </p>
+
+        <h3>What is the photon sphere?</h3>
+        <p>
+          The photon sphere is a region where light can follow
+          circular paths around an ideal Schwarzschild black hole.
+          These circular photon orbits are unstable.
+        </p>
+
+        <h3>What is the impact parameter?</h3>
+        <p>
+          It describes how closely a light ray would pass the
+          black hole in the absence of gravitational bending.
+          Changing this value changes the calculated light path.
+        </p>
+
+        <h3>What can happen to light?</h3>
+        <ul>
+          <li>Far away: light bends only slightly.</li>
+          <li>Closer: light bends more strongly.</li>
+          <li>Near the critical value: light can loop around the hole.</li>
+          <li>Below the critical value: light is captured.</li>
+        </ul>
+      </div>
+
+      <div class="science">
+        <h3>Scientific explanation</h3>
+        <p>
+          Light follows null geodesics, which have a zero
+          spacetime interval.
+        </p>
+
+        <div class="formula">ds² = 0</div>
+
+        <p>
+          Using u = rs/r and the azimuthal angle φ, the
+          Schwarzschild orbit equation is:
+        </p>
+
+        <div class="formula">
+          d²u/dφ² + u = 3u²/2
+        </div>
+
+        <p>
+          This simulation numerically integrates the equation
+          using the fourth-order Runge-Kutta method.
+        </p>
+
+        <h3>Photon sphere</h3>
+        <div class="formula">rph = 1.5 rs</div>
+
+        <h3>Critical impact parameter</h3>
+        <div class="formula">
+          bcrit = (3√3/2)rs ≈ 2.598rs
+        </div>
+
+        <p>
+          This is the critical impact parameter for light
+          arriving from infinity in the Schwarzschild model.
+          The simulation starts at a finite distance, so its
+          numerical result is an approximation to that setup.
+        </p>
+      </div>
+
+      <div class="why-project">
+        <strong>Why is this topic used in our project?</strong>
+        <p>
+          We cannot observe a black hole as an ordinary
+          illuminated solid object. We study radiation and
+          light from its surroundings. Gravitational lensing
+          and photon trajectories help explain the black-hole
+          shadow and the appearance of surrounding emission.
+          This connects mathematical theory to real observations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIMENT 4 -->
+  <section class="panel" id="orbit">
+    <div class="section-number">EXPERIMENT 04</div>
+    <h2>How do objects orbit a black hole?</h2>
+
+    <div class="simple">
+      <p>
+        Matter can orbit a black hole. But very close to it,
+        circular orbits become unstable. There is a special
+        boundary called the innermost stable circular orbit.
+      </p>
+    </div>
+
+    <div class="science">
+      <p>
+        This experiment examines timelike geodesics and
+        circular test-particle orbits in Schwarzschild spacetime.
+      </p>
+    </div>
+
+    <div class="layout">
+      <div>
+        <canvas id="orbitCanvas" width="700" height="390"></canvas>
+        <p class="caption">
+          Schematic orbital-radius comparison.
+        </p>
+      </div>
+
+      <div class="controls">
+        <label for="orbitRadius">Particle's orbital distance</label>
+        <output id="orbitLabel"></output>
+        <input id="orbitRadius" type="range"
+          min="1.6" max="12" step="0.05" value="4">
+
+        <div class="result">
+          <div>Orbit classification</div>
+          <strong id="orbitStatus"></strong>
+
+          <div>Innermost stable circular orbit</div>
+          <strong>3 rs</strong>
+
+          <div>Photon sphere</div>
+          <strong>1.5 rs</strong>
+
+          <div>Local orbital speed</div>
+          <strong id="orbitSpeed"></strong>
+
+          <div>Orbital period</div>
+          <strong id="orbitPeriod"></strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="explanation simple" id="orbitSimple"></div>
+
+    <div class="topic-details">
+      <h3>Understanding particle motion</h3>
+
+      <div class="simple">
+        <p>
+          A geodesic is the natural path followed by an object
+          moving freely under gravity. Massive particles follow
+          timelike geodesics, while light follows null geodesics.
+        </p>
+
+        <h3>What is a stable orbit?</h3>
+        <p>
+          A stable orbit can withstand small disturbances without
+          immediately sending the object away from its orbit.
+        </p>
+
+        <h3>What is an unstable orbit?</h3>
+        <p>
+          An unstable orbit is sensitive to disturbances. A small
+          change can cause an object to move inward or outward.
+        </p>
+
+        <h3>What is the ISCO?</h3>
+        <p>
+          ISCO stands for Innermost Stable Circular Orbit.
+          It is the smallest radius at which a stable circular
+          orbit exists in the Schwarzschild model.
+        </p>
+      </div>
+
+      <div class="science">
+        <h3>Scientific explanation</h3>
+        <p>
+          Timelike geodesics describe the motion of massive
+          test particles through curved spacetime.
+        </p>
+
+        <h3>Important Schwarzschild radii</h3>
+        <div class="formula">Photon sphere: r = 1.5rs</div>
+        <div class="formula">ISCO: r = 3rs = 6GM/c²</div>
+
+        <p>
+          Circular timelike geodesics exist outside the photon
+          sphere. Circular orbits between 1.5rs and 3rs are
+          unstable, while circular orbits beyond 3rs are stable.
+        </p>
+
+        <h3>Local orbital speed</h3>
+        <div class="formula">
+          v/c = √[rs/(2r - rs)]
+        </div>
+
+        <p>
+          This is the speed measured by a stationary observer
+          at the same radius. The simulation also calculates
+          the Schwarzschild coordinate orbital period.
+        </p>
+      </div>
+
+      <div class="why-project">
+        <strong>Why is this topic used in our project?</strong>
+        <p>
+          The environment around a black hole contains matter
+          moving under intense gravity. Understanding particle
+          orbits helps explain how matter moves close to the
+          event horizon and how orbital stability changes
+          with distance. It provides a mathematical introduction
+          to matter motion in black-hole environments.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIMENT 5 -->
+  <section class="panel" id="heat">
+    <div class="section-number">EXPERIMENT 05</div>
+    <h2>Can a black hole have a temperature?</h2>
+
+    <div class="simple">
+      <p>
+        According to Stephen Hawking's theoretical prediction,
+        black holes have a temperature. Surprisingly, smaller
+        black holes are hotter than larger ones.
+      </p>
+    </div>
+
+    <div class="science">
+      <p>
+        This experiment calculates Hawking temperature,
+        horizon area, Bekenstein-Hawking entropy and
+        Schwarzschild surface gravity.
+      </p>
+    </div>
+
+    <div class="layout">
+      <div>
+        <canvas id="heatCanvas" width="700" height="390"></canvas>
+        <p class="caption">
+          Conceptual graph showing how temperature and entropy
+          vary with black-hole mass.
+        </p>
+      </div>
+
+      <div class="controls">
+        <label for="heatMass">Black-hole mass</label>
+        <output id="heatMassLabel"></output>
+        <input id="heatMass" type="range"
+          min="1" max="10000" step="0.1" value="4.3">
+
+        <div class="result">
+          <div>Theoretical Hawking temperature</div>
+          <strong id="temperature"></strong>
+
+          <div>Event-horizon area</div>
+          <strong id="area"></strong>
+
+          <div>Bekenstein-Hawking entropy</div>
+          <strong id="entropy"></strong>
+
+          <div>Surface gravity</div>
+          <strong id="surface"></strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="explanation simple" id="heatSimple"></div>
+
+    <div class="topic-details">
+      <h3>Understanding black-hole thermodynamics</h3>
+
+      <div class="simple">
+        <p>
+          Black holes are not only described by mass, gravity
+          and motion. Theoretical physics also gives them
+          thermodynamic properties such as temperature and entropy.
+        </p>
+
+        <h3>What is Hawking radiation?</h3>
+        <p>
+          Stephen Hawking predicted that quantum effects in
+          curved spacetime cause black holes to emit thermal
+          radiation. A black hole can theoretically lose mass
+          over an extremely long period.
+        </p>
+
+        <h3>What is Hawking temperature?</h3>
+        <p>
+          It is the theoretical temperature associated with
+          black-hole radiation. A smaller non-rotating black
+          hole has a higher Hawking temperature than a larger one.
+        </p>
+
+        <h3>What is black-hole entropy?</h3>
+        <p>
+          Black-hole entropy is proportional to the area of
+          its event horizon, rather than its volume.
+        </p>
+
+        <h3>What is surface gravity?</h3>
+        <p>
+          Surface gravity is a quantity associated with the
+          gravitational field at the event horizon. It is
+          closely related to the black hole's Hawking temperature.
+        </p>
+      </div>
+
+      <div class="science">
+        <h3>Scientific explanation</h3>
+
+        <h3>Hawking temperature</h3>
+        <div class="formula">TH = ℏc³/(8πGMkB)</div>
+
+        <h3>Horizon area</h3>
+        <div class="formula">A = 4πrs²</div>
+
+        <h3>Bekenstein-Hawking entropy</h3>
+        <div class="formula">S = kBc³A/(4Gℏ)</div>
+
+        <h3>Schwarzschild surface gravity</h3>
+        <div class="formula">κ = c⁴/(4GM)</div>
+
+        <p>
+          ℏ is the reduced Planck constant and kB is the
+          Boltzmann constant. These expressions apply to the
+          ideal non-rotating Schwarzschild black hole.
+        </p>
+
+        <p>
+          Hawking radiation is a theoretical prediction.
+          It has not been directly detected from astrophysical
+          black holes.
+        </p>
+      </div>
+
+      <div class="why-project">
+        <strong>Why is this topic used in our project?</strong>
+        <p>
+          This experiment takes the project beyond the classical
+          description of gravity. It introduces the connection
+          between General Relativity, quantum theory and
+          thermodynamics. It also demonstrates how black-hole
+          mass affects theoretical temperature, horizon area
+          and entropy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECTION BETWEEN EXPERIMENTS -->
+  <section class="limitations">
+    <div class="section-number">RESEARCH CONNECTION</div>
+    <h2>How do all five experiments connect?</h2>
+
+    <div class="simple">
+      <p>
+        Each experiment investigates a different part of
+        black-hole physics. Together, they help us understand
+        the structure, gravity, light, matter and theoretical
+        thermodynamic properties of black holes.
+      </p>
+    </div>
+
+    <div class="science">
+      <ol>
+        <li>
+          <b>Schwarzschild geometry:</b>
+          establishes the event-horizon scale from mass.
+        </li>
+        <li>
+          <b>General Relativity:</b>
+          explains the geometry of spacetime.
+        </li>
+        <li>
+          <b>Null geodesics:</b>
+          calculate how light travels through that geometry.
+        </li>
+        <li>
+          <b>Timelike geodesics:</b>
+          investigate massive-particle motion and stability.
+        </li>
+        <li>
+          <b>Black-hole thermodynamics:</b>
+          explores temperature, entropy and surface gravity.
+        </li>
+      </ol>
+    </div>
+
+    <div class="why-project">
+      <strong>Central research objective</strong>
+      <p>
+        To investigate how black-hole mass and the surrounding
+        physical environment influence the theoretical and
+        observable characteristics of supermassive black holes,
+        using Sagittarius A* and M87* as comparative examples.
+      </p>
+    </div>
+
+    <h3>Scientific limitations</h3>
+    <p>
+      This simulation uses Schwarzschild geometry as a baseline.
+      Real black holes may rotate and require Kerr geometry for
+      a more realistic description. Accretion discs, magnetic
+      fields and relativistic jets are not calculated by these
+      five experiments. The physical expo model illustrates
+      selected features of those environments separately.
+    </p>
+  </section>
+</main>
+
+<footer>
+  BLACK HOLE PHYSICS LAB · NEXT GEN EXPO 2026
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
